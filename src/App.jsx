@@ -4,10 +4,26 @@ import { books } from "./data/books";
 import "./App.css";
 
 function App() {
+  const [bookList, setBookList] = useState(books);
   const [search, setSearch] = useState("");
   const [genre, setGenre] = useState("Todos");
+  const [reservations, setReservations] = useState([]);
 
-  const filteredBooks = books.filter((book) => {
+  function handleLoan(id) {
+    setBookList(bookList.map((book) =>
+      book.id === id ? { ...book, available: !book.available } : book
+    ));
+  }
+
+  function handleReservation(id) {
+    if (reservations.includes(id)) {
+      setReservations(reservations.filter((item) => item !== id));
+    } else {
+      setReservations([...reservations, id]);
+    }
+  }
+
+  const filteredBooks = bookList.filter((book) => {
     const matchesSearch =
       book.title.toLowerCase().includes(search.toLowerCase()) ||
       book.author.toLowerCase().includes(search.toLowerCase());
@@ -59,6 +75,20 @@ function App() {
               <span className={book.available ? "available" : "unavailable"}>
                 {book.available ? "Disponível" : "Emprestado"}
               </span>
+
+              <div>
+                <button onClick={() => handleLoan(book.id)}>
+                  {book.available ? "Emprestar" : "Devolver"}
+                </button>
+
+                {!book.available && (
+                  <button onClick={() => handleReservation(book.id)}>
+                    {reservations.includes(book.id)
+                      ? "Cancelar reserva"
+                      : "Reservar"}
+                  </button>
+                )}
+              </div>
             </div>
           ))
         ) : (
