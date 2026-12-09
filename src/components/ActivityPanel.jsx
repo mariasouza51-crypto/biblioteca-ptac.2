@@ -33,7 +33,7 @@ export default function ActivityPanel() {
       <CardContent>
         {atividades.length === 0 ? (
           <p className="text-sm text-stone-500 dark:text-stone-400">
-            Nenhuma atividade ainda. Empreste um livro ou aplique um filtro.
+            Nenhuma atividade ainda. Empreste um gibi ou aplique um filtro.
           </p>
         ) : (
           <ul className="space-y-2">

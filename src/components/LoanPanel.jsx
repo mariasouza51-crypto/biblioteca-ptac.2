@@ -14,7 +14,7 @@ export default function LoanPanel({ emprestimos, onDevolver }) {
       <CardContent>
         {livrosEmprestados.length === 0 ? (
           <p className="text-sm text-stone-500 dark:text-stone-400">
-            Nenhum livro emprestado. Use o botão Emprestar em um livro do catálogo.
+            Nenhum gibi emprestado. Use o botão Emprestar em um gibi do catálogo.
           </p>
         ) : (
           <ul className="space-y-3">

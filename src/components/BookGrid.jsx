@@ -9,7 +9,7 @@ export default function BookGrid({ generoAtivo, emprestimos, onEmprestar }) {
       : books.filter((book) => book.genre === generoAtivo);
 
   if (livrosVisiveis.length === 0) {
-    return <p className="text-stone-500 dark:text-stone-400">Nenhum livro neste gênero.</p>;
+    return <p className="text-stone-500 dark:text-stone-400">Nenhum gibi neste gênero.</p>;
   }
 
   return (

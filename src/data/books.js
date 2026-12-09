@@ -4,25 +4,25 @@
 export const GENERO_TODOS = "Todos";
 
 export const genres = [
-  "Ficção científica",
-  "Romance",
-  "Fantasia",
-  "História",
-  "Tecnologia",
-  "Poesia",
+  "Turma da Mônica",
+  "Humor",
+  "Aventura",
+  "Infantil",
+  "Clássicos",
+  "Educação",
 ];
 
 export const books = [
-  { id: 1, title: "Duna", author: "Frank Herbert", genre: "Ficção científica", pages: 688, available: true },
-  { id: 2, title: "Neuromancer", author: "William Gibson", genre: "Ficção científica", pages: 320, available: false },
-  { id: 3, title: "Dom Casmurro", author: "Machado de Assis", genre: "Romance", pages: 256, available: true },
-  { id: 4, title: "Capitães da Areia", author: "Jorge Amado", genre: "Romance", pages: 280, available: true },
-  { id: 5, title: "O Hobbit", author: "J. R. R. Tolkien", genre: "Fantasia", pages: 336, available: true },
-  { id: 6, title: "O Nome do Vento", author: "Patrick Rothfuss", genre: "Fantasia", pages: 656, available: false },
-  { id: 7, title: "Sapiens", author: "Yuval Noah Harari", genre: "História", pages: 464, available: true },
-  { id: 8, title: "Brasil: Uma Biografia", author: "Lilia Schwarcz e Heloisa Starling", genre: "História", pages: 816, available: true },
-  { id: 9, title: "Código Limpo", author: "Robert C. Martin", genre: "Tecnologia", pages: 464, available: true },
-  { id: 10, title: "O Programador Pragmático", author: "Andrew Hunt e David Thomas", genre: "Tecnologia", pages: 352, available: false },
-  { id: 11, title: "A Rosa do Povo", author: "Carlos Drummond de Andrade", genre: "Poesia", pages: 232, available: true },
-  { id: 12, title: "Antologia Poética", author: "Vinicius de Moraes", genre: "Poesia", pages: 288, available: true },
+  { id: 1, title: "Turma da Mônica - Aventuras", author: "Mauricio de Sousa", genre: "Turma da Mônica", pages: 48, available: true },
+  { id: 2, title: "Mônica e sua Turma", author: "Mauricio de Sousa", genre: "Turma da Mônica", pages: 52, available: false },
+  { id: 3, title: "Cebolinha em Busca da Magia", author: "Mauricio de Sousa", genre: "Turma da Mônica", pages: 44, available: true },
+  { id: 4, title: "Magali e os Sabores Divertidos", author: "Mauricio de Sousa", genre: "Humor", pages: 40, available: true },
+  { id: 5, title: "Cascão - Aventuras na Água", author: "Mauricio de Sousa", genre: "Aventura", pages: 46, available: true },
+  { id: 6, title: "Chico Bento no Arraial", author: "Mauricio de Sousa", genre: "Humor", pages: 44, available: false },
+  { id: 7, title: "Turma do Pererê", author: "Ziraldo", genre: "Clássicos", pages: 64, available: true },
+  { id: 8, title: "Pato Donald - Aventuras", author: "Disney", genre: "Aventura", pages: 48, available: true },
+  { id: 9, title: "Mickey Mouse - Mistérios", author: "Disney", genre: "Infantil", pages: 50, available: true },
+  { id: 10, title: "Menino Maluquinho", author: "Ziraldo", genre: "Infantil", pages: 56, available: false },
+  { id: 11, title: "Pequenos Aventureiros", author: "Fábio Yabu", genre: "Educação", pages: 36, available: true },
+  { id: 12, title: "O Diário de Mika", author: "Rosana Rios", genre: "Infantil", pages: 40, available: true },
 ];

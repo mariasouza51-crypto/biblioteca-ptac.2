@@ -10,7 +10,7 @@ export default function Header({ totalEmprestimos, theme, onToggleTheme }) {
           <h1 className="font-serif text-xl font-semibold">Biblioteca Ipê</h1>
           {/* Texto de apoio: some no celular, aparece a partir de sm */}
           <span className="hidden text-sm text-stone-500 sm:inline dark:text-stone-400">
-            Catálogo digital de livros
+            Catálogo digital de gibis
           </span>
         </div>
 

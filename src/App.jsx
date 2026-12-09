@@ -1,102 +1,91 @@
-
 import { useState } from "react";
-import { books } from "./data/books";
-import "./App.css";
+import { GENERO_TODOS } from "@/data/books";
+import { emit } from "@/lib/eventBus";
+import Header from "@/components/Header";
+import FilterBar from "@/components/FilterBar";
+import BookGrid from "@/components/BookGrid";
+import LoanPanel from "@/components/LoanPanel";
+import ReservationForm from "@/components/ReservationForm";
+import ActivityPanel from "@/components/ActivityPanel";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 
-function App() {
-  const [bookList, setBookList] = useState(books);
-  const [search, setSearch] = useState("");
-  const [genre, setGenre] = useState("Todos");
-  const [reservations, setReservations] = useState([]);
+export default function App() {
+  // Estado elevado (lifting state up): fica aqui porque vários filhos precisam dele
+  const [generoAtivo, setGeneroAtivo] = useState(GENERO_TODOS);
+  // Guarda só os ids dos livros emprestados; o total e a lista são derivados disso
+  const [emprestimos, setEmprestimos] = useState([]);
+  const [theme, setTheme] = useState("light");
+  const [isActivityOpen, setIsActivityOpen] = useState(true);
 
-  function handleLoan(id) {
-    setBookList(bookList.map((book) =>
-      book.id === id ? { ...book, available: !book.available } : book
-    ));
+  function selecionarGenero(genero) {
+    if (genero === generoAtivo) return;
+    setGeneroAtivo(genero);
+    emit("activity", { mensagem: `Filtro aplicado: ${genero}` });
   }
 
-  function handleReservation(id) {
-    if (reservations.includes(id)) {
-      setReservations(reservations.filter((item) => item !== id));
-    } else {
-      setReservations([...reservations, id]);
-    }
+  function emprestar(livro) {
+    // Livro indisponível ou já emprestado: nada muda (sem duplicar)
+    if (!livro.available || emprestimos.includes(livro.id)) return;
+    // Atualização imutável e funcional: cria um array novo a partir do anterior
+    setEmprestimos((atual) => [...atual, livro.id]);
+    emit("activity", { mensagem: `Gibi emprestado: ${livro.title}` });
   }
 
-  const filteredBooks = bookList.filter((book) => {
-    const matchesSearch =
-      book.title.toLowerCase().includes(search.toLowerCase()) ||
-      book.author.toLowerCase().includes(search.toLowerCase());
+  function devolver(livro) {
+    setEmprestimos((atual) => atual.filter((id) => id !== livro.id));
+    emit("activity", { mensagem: `Gibi devolvido: ${livro.title}` });
+  }
 
-    const matchesGenre =
-      genre === "Todos" || book.genre === genre;
-
-    return matchesSearch && matchesGenre;
-  });
+  function alternarTema() {
+    setTheme((atual) => (atual === "light" ? "dark" : "light"));
+  }
 
   return (
-    <div className="container">
-      <header>
-        <h1>Biblioteca Ipê</h1>
-        <p>Seu espaço de leitura!</p>
-      </header>
-
-      <h2>Nosso catálogo</h2>
-
-      <div className="search-area">
-        <input
-          className="search-input"
-          type="text"
-          placeholder="Pesquisar livro ou autor..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+    // A classe "dark" fica neste elemento raiz: as variantes dark: valem para todos os descendentes
+    <div className={theme === "dark" ? "dark" : ""}>
+      <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
+        <Header
+          totalEmprestimos={emprestimos.length}
+          theme={theme}
+          onToggleTheme={alternarTema}
         />
 
-        <select
-          className="genre-select"
-          value={genre}
-          onChange={(e) => setGenre(e.target.value)}
-        >
-          <option value="Todos">Todos os gêneros</option>
-          <option value="Romance">Romance</option>
-          <option value="Fantasia">Fantasia</option>
-          <option value="Ficção científica">Ficção científica</option>
-        </select>
-      </div>
+        <main className="mx-auto max-w-6xl space-y-8 px-4 py-6">
+          <section aria-labelledby="catalogo-titulo" className="space-y-4">
+            <h2 id="catalogo-titulo" className="font-serif text-2xl font-semibold">
+              Catálogo
+            </h2>
+            <FilterBar generoAtivo={generoAtivo} onSelecionar={selecionarGenero} />
+            <BookGrid
+              generoAtivo={generoAtivo}
+              emprestimos={emprestimos}
+              onEmprestar={emprestar}
+            />
+          </section>
 
-      <div className="book-list">
-        {filteredBooks.length > 0 ? (
-          filteredBooks.map((book) => (
-            <div className="book-card" key={book.id}>
-              <h3>{book.title}</h3>
-              <p>Autor: {book.author}</p>
-              <p>Gênero: {book.genre}</p>
-
-              <span className={book.available ? "available" : "unavailable"}>
-                {book.available ? "Disponível" : "Emprestado"}
-              </span>
-
-              <div>
-                <button onClick={() => handleLoan(book.id)}>
-                  {book.available ? "Emprestar" : "Devolver"}
-                </button>
-
-                {!book.available && (
-                  <button onClick={() => handleReservation(book.id)}>
-                    {reservations.includes(book.id)
-                      ? "Cancelar reserva"
-                      : "Reservar"}
-                  </button>
-                )}
-              </div>
+          <section className="space-y-3">
+            <div className="flex justify-end">
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-expanded={isActivityOpen}
+                onClick={() => setIsActivityOpen((aberto) => !aberto)}
+              >
+                {isActivityOpen ? "Ocultar atividade" : "Mostrar atividade"}
+              </Button>
             </div>
-          ))
-        ) : (
-          <p>Nenhum livro encontrado.</p>
-        )}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              <LoanPanel emprestimos={emprestimos} onDevolver={devolver} />
+              <ReservationForm />
+              {/* Ao ocultar, o painel é desmontado: o cleanup do useEffect cancela a inscrição */}
+              {isActivityOpen && <ActivityPanel />}
+            </div>
+          </section>
+        </main>
+
+        <Footer />
       </div>
     </div>
   );
 }
-
-export default App;
